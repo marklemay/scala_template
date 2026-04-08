@@ -1,0 +1,42 @@
+---
+description: Scala 3 project rules for Cursor AI
+globs: ["**/*.scala", "**/*.sc", "**/*.mill"]
+alwaysApply: true
+---
+
+# Scala 3 Project — Cursor Rules
+
+## Build Tool
+- This project uses **Mill** (not sbt or Maven)
+- Build config: `build.mill` (Scala DSL)
+- Run tasks with: `mill.bat --no-server <task>` on Windows, `./mill <task>` on Linux/Mac
+- Compile: `mill.bat --no-server build.compile`
+- Test: `mill.bat --no-server build.test.testForked`
+
+## Language
+- **Scala 3.8.3** — use Scala 3 syntax exclusively
+- No significant indentation (enforced by scalafmt: `allowSignificantIndentation = false`)
+- Use braces `{}` for blocks
+
+## Code Style (enforced by Scalafmt + Scalafix)
+- Max column: 100
+- No `var` — use `val` only
+- No `null` — use `Option`
+- No `return` statements
+- No XML literals
+- Organize imports: `javax?`, then `scala`, then everything else
+- Run formatter: `mill.bat --no-server mill.scalalib.scalafmt.ScalafmtModule/reformatAll __.sources`
+
+## Testing
+- Framework: **utest** for unit tests + **ScalaCheck** for property-based tests
+- Test files go in `test/src/`
+- Each property test should run at least 100 cases
+
+## Dependencies
+- Add deps to `build.mill` under `mvnDeps` using `mvn"group::artifact:version"` syntax
+- Double `::` for Scala cross-built artifacts, single `:` for Java
+
+## Functional Style
+- Prefer immutable data structures
+- Avoid side effects in expressions
+- Use `Option`, `Either`, `Try` for error handling — no exceptions for control flow

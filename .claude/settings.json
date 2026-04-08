@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mvnrepository.com)",
+      "WebFetch(domain:central.sonatype.com)",
+      "Bash(mill.bat build.compile)",
+      "Bash(cmd.exe /c \"mill.bat build.compile\")",
+      "Bash(cmd.exe /c \"d:/AI/sample_scala_project/mill.bat build.compile\")"
+    ]
+  }
+}

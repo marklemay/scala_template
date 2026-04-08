@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__simple-mcp__echo",
+      "mcp__simple-mcp__*",
+      "Bash(powershell.exe -Command \"./mill simple-mcp.test\")",
+      "Bash(powershell.exe -Command \"Start-Sleep -Seconds 15\")",
+      "Bash(powershell.exe -Command \"Get-Content build.mill.yaml\")",
+      "Bash(powershell.exe -Command \"Get-Content ''out\\mill-build\\generatedScriptSources.dest\\wrapped\\build_\\build.mill'' | Select-String -Pattern ''ScalaTests'' -Context 5,5\")",
+      "Bash(powershell.exe -Command \"./mill clean simple-mcp.test && ./mill simple-mcp.test\")",
+      "Bash(powershell.exe -Command \"./mill clean simple-mcp.test; ./mill simple-mcp.test\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat clean }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat compile }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat test }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat resolve test._ }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat resolve __ }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat test.test }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat test.testLocal }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat run --text ''Sample Scala Project'' }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat build.compile }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat resolve _ }\")",
+      "Bash(powershell.exe -Command \"& { ./mill.bat run --text ''''Sample Scala Project'''' }\")",
+      "WebSearch",
+      "WebFetch(domain:mvnrepository.com)",
+      "Bash(cmd.exe /c \"d:/AI/sample_scala_project/mill.bat resolve build.test._\")",
+      "Bash(cmd.exe /c \"d:/AI/sample_scala_project/mill.bat build.test.testForked\")"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "metals",
+    "simple-mcp"
+  ]
+}

@@ -1,0 +1,24 @@
+# Mill build output
+out/
+
+# Mill BSP (IntelliJ / Metals)
+.bsp/
+.bloop/
+
+# IDE
+.idea/
+.idea_modules/
+*.iml
+.vscode/
+.metals/
+.scala-build/
+
+# Claude Code - local settings are machine-specific
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
